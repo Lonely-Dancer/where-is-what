@@ -1,6 +1,6 @@
 # Where is what
 
-A skill for AI assistants. It works out **where things are across several pictures of one scene** (plans, photos, renders, generated images, 3D views) and finds **what a drawing AI or a 3D model got wrong about place**: position, size, direction, shape of a route. It measures instead of arguing in words. Two uses: compare a result with its plan, and carry a scene over to a new viewpoint.
+A skill for Claude Code and other AI assistants (it also works as plain instructions for ChatGPT, Gemini and the like). It works out **where things are across several pictures of one scene** (plans, photos, renders, generated images, 3D views) and finds **what a drawing AI or a 3D model got wrong about place**: position, size, direction, shape of a route. It measures instead of arguing in words. Two uses: compare a result with its plan, and carry a scene over to a new viewpoint.
 
 ![Plan and result, both labelled and measured, on one sheet](examples/compare.jpg)
 
@@ -24,9 +24,21 @@ Full rules: [SKILL.md](SKILL.md). Prompt for step 7: [prompts/self_check.md](pro
 
 The files are written for an AI assistant (Claude Code or any agent that reads `SKILL.md`). It helps the people who work with such an assistant on pictures where place matters: architects and visualisers, 3D artists, video editors who mix real footage with generated frames, builders and designers explaining a site or a room. The method itself (numbers, cross, shared unit, two columns) works by hand as well.
 
+## Works with
+
+- **Claude Code** (tested here): install as a skill, see below. Claude loads it by itself when a task is about where things are in a picture.
+- **Other agents that read `SKILL.md`** (Codex, Cursor and others using the open Agent Skills format): put the same folder where that agent keeps its skills. Not tested.
+- **ChatGPT, Gemini and other chat assistants:** there is no folder to install. Paste the text of `SKILL.md` into the chat, a project or custom instructions, and attach your pictures; if the assistant can run Python, give it `scripts/cheatsheet.py` as well. Only the self-check prompt (`prompts/self_check.md`) has been tried with ChatGPT.
+- **By hand:** the method needs no AI at all. Number the objects, draw the cross, measure in a shared unit, put two columns side by side.
+
 ## Install
 
-Copy this folder into your skills folder, for example `~/.claude/skills/where-is-what/`. The script needs Python 3 and Pillow (`pip install pillow`).
+```
+git clone https://github.com/Lonely-Dancer/where-is-what ~/.claude/skills/where-is-what
+pip install pillow
+```
+
+Or copy this folder into your skills folder by hand. The script needs Python 3 and Pillow.
 
 ## Try it
 
@@ -105,9 +117,21 @@ The parts are known; this skill puts them into one hand-run workflow for checkin
 
 Файлы написаны для ИИ-помощника (Claude Code или любой агент, который читает `SKILL.md`). Польза тем, кто работает с таким помощником над картинками, где важно место: архитекторам и визуализаторам, 3D-моделлерам, монтажёрам, которые мешают настоящую съёмку с нарисованными кадрами, строителям и дизайнерам. Сам способ (номера, крестик, общая мерка, два столбика) годится и для работы руками.
 
+## С чем работает
+
+- **Claude Code** (проверено): ставится как скилл, Claude сам включает его, когда задача про то, где что стоит на картинке.
+- **Другие агенты, которые читают `SKILL.md`** (Codex, Cursor и подобные): та же папка, в их папку скиллов. Не проверено.
+- **ChatGPT, Gemini и другие чаты:** папку поставить некуда. Вставить текст `SKILL.md` в чат, проект или настройки и приложить картинки; если помощник умеет запускать Python, дать ему и `scripts/cheatsheet.py`. С ChatGPT опробован только запрос самопроверки (`prompts/self_check.md`).
+- **Руками:** способ работает и без ИИ.
+
 ## Установка
 
-Скопировать папку в папку скиллов, например `~/.claude/skills/where-is-what/`. Скрипту нужны Python 3 и Pillow (`pip install pillow`).
+```
+git clone https://github.com/Lonely-Dancer/where-is-what ~/.claude/skills/where-is-what
+pip install pillow
+```
+
+Или скопировать папку в папку скиллов вручную. Скрипту нужны Python 3 и Pillow.
 
 ## Проба
 
