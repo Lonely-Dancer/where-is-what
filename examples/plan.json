@@ -1,0 +1,36 @@
+{
+  "image": "plan.png",
+  "out": "plan_marked.jpg",
+  "title": "Plan",
+  "objects": [
+   {"id": "1", "name": "Main house",
+    "outline": [[520, 200], [820, 200], [820, 400], [520, 400]]},
+   {"id": "2", "name": "Guest house",
+    "outline": [[900, 460], [1100, 460], [1100, 600], [900, 600]]},
+   {"id": "3", "name": "Garage",
+    "outline": [[260, 470], [420, 470], [420, 580], [260, 580]]},
+   {"id": "5", "name": "Pond",
+    "outline": [[1160, 260], [1146.6, 295], [1110, 320.6], [1060, 330], [1010, 320.6], [973.4, 295], [960, 260], [973.4, 225], [1010, 199.4], [1060, 190], [1110, 199.4], [1146.6, 225]]},
+   {"id": "T", "name": "Terrace", "kind": "area",
+    "outline": [[390, 230], [510, 230], [510, 350], [390, 350]]},
+   {"id": "4", "name": "Gate", "at": [160, 820]}
+  ],
+  "paths": [
+   {"id": "A", "name": "Driveway, lower part", "arrow": true, "dashed": false,
+    "points": [[160, 820], [160, 700]]},
+   {"id": "B", "name": "Driveway, middle part", "arrow": true, "dashed": false,
+    "points": [[160, 700], [700, 700]]},
+   {"id": "C", "name": "Driveway, upper part", "arrow": true, "dashed": false,
+    "points": [[700, 700], [700, 410]]},
+   {"id": "D", "name": "Footpath", "arrow": false, "dashed": true, "label_at": [880, 255],
+    "points": [[820, 320], [890, 310], [960, 260]]}
+  ],
+  "cross": {"at": [230, 200], "main": [230, 140], "labels": ["N", "E", "S", "W"], "size": 120, "note": "the pond side, up on the plan"},
+  "dims": [
+   {"id": "U", "name": "Road width (unit)", "a": [678, 500], "b": [722, 500], "meters": 3.5, "label_at": [790, 500]},
+   {"id": "L", "name": "Garage length", "a": [260, 445], "b": [420, 445], "unit": "U"},
+   {"id": "V", "name": "Garage width", "a": [445, 470], "b": [445, 580], "unit": "U"},
+   {"id": "G", "name": "Gap garage to main house", "a": [420, 470], "b": [520, 400], "unit": "U", "dashed_from": 0.75, "label_at": [570, 445]}
+  ],
+  "anchors": {"P1": [80, 80], "P2": [1200, 80], "P3": [1200, 820], "P4": [80, 820]}
+}
